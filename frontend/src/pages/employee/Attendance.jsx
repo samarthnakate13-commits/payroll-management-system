@@ -650,7 +650,7 @@ export default function Attendance({ showTodayCard = true }) {
             </div>
 
             <p className="text-xs text-[#5B6470] mt-1 font-normal">
-              Not marked: {notMarkedDays} days
+              Not marked: {notMarkedDays} {notMarkedDays === 1 ? 'day' : 'days'}
             </p>
           </div>
 

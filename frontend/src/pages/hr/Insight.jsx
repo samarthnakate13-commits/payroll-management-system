@@ -246,7 +246,14 @@ export default function HRInsight() {
     }
   }
 
-  const allMissingNames = missingCheckout.names || [];
+  const rawMissingNames = missingCheckout.names || [];
+  const allMissingNames = rawMissingNames.map((item) => {
+    if (typeof item === 'object' && item !== null) {
+      const name = item.full_name || item.name || 'Employee';
+      return item.team_name ? `${name} (${item.team_name})` : name;
+    }
+    return item;
+  });
   let displayedMissingNames = [];
   let extraMissingCount = 0;
   if (showAllMissing) {

@@ -283,7 +283,7 @@ export default function AdminAnalytics() {
                           {item.project}
                         </h4>
                         <p className="text-[11px] text-[#5B6470] mt-0.5 truncate">
-                          Burn: {formatCompactINR(item.burnRate)}/mo · Rem: {formatCompactINR(item.remaining)}
+                          Burn: ₹ {formatCompactINR(item.burnRate)}/mo · Rem: ₹ {formatCompactINR(item.remaining)}
                         </p>
                       </div>
                       <div className="text-right shrink-0">

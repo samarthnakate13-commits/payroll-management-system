@@ -943,11 +943,12 @@ async function main() {
 
     const isApprove = i % 4 !== 0; // 75% approved
     const status = isApprove ? 'approved' : 'rejected';
+    const decisionNote = isApprove ? 'Approved after verification' : 'Rejected after verification';
 
     const [crIns] = await pool.query(
       `INSERT INTO AttendanceCorrectionRequest (employee_id, date, requested_status, status_at_request, reason, status, decided_by, decided_at, decision_note, created_at)
-       VALUES (?, ?, 'present', 'absent', 'Missed morning scan due to biometrics reboot', ?, ?, CONCAT(?, ' 16:00:00'), 'Approved after verification', CONCAT(?, ' 10:00:00'))`,
-      [emp.employee_id, cDateStr, status, hrUserId, cDateStr, cDateStr]
+       VALUES (?, ?, 'present', 'absent', 'Missed morning scan due to biometrics reboot', ?, ?, CONCAT(?, ' 16:00:00'), ?, CONCAT(?, ' 10:00:00'))`,
+      [emp.employee_id, cDateStr, status, hrUserId, cDateStr, decisionNote, cDateStr]
     );
 
     if (isApprove) {

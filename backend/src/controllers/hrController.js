@@ -871,9 +871,10 @@ const getAttendanceInsight = async (req, res) => {
     const lastWorkingDay = lwdRow[0].last_working_day;
 
     const [mcRows] = await db.query(`
-      SELECT DISTINCT e.employee_id, e.full_name
+      SELECT DISTINCT e.employee_id, e.full_name, t.team_name
       FROM Attendance a
       JOIN Employee e ON a.employee_id = e.employee_id
+      LEFT JOIN Team t ON e.team_id = t.team_id
       WHERE a.date = ?
         AND a.checked_out_at IS NULL
         AND a.status IN ('present', 'half-day', 'logged_in')
@@ -883,7 +884,7 @@ const getAttendanceInsight = async (req, res) => {
     const missing_checkout = {
       count: mcRows.length,
       date: lastWorkingDay,
-      names: mcRows.map(r => r.full_name)
+      names: mcRows.map(r => r.team_name ? `${r.full_name} (${r.team_name})` : r.full_name)
     };
 
     // - absence_cluster (teams whose absences this week are 3+ higher than last week)
