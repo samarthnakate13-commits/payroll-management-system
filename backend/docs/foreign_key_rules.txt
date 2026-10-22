@@ -1,0 +1,28 @@
+CONSTRAINT_NAME	TABLE_NAME	DELETE_RULE	UPDATE_RULE
+anomalyflag_ibfk_1	AnomalyFlag	NO ACTION	NO ACTION
+anomalyflag_ibfk_2	AnomalyFlag	NO ACTION	NO ACTION
+attendanceaudit_ibfk_1	AttendanceAudit	NO ACTION	NO ACTION
+attendanceaudit_ibfk_2	AttendanceAudit	NO ACTION	NO ACTION
+attendance_ibfk_1	Attendance	NO ACTION	NO ACTION
+chatquery_ibfk_1	ChatQuery	NO ACTION	NO ACTION
+chatquery_ibfk_2	ChatQuery	NO ACTION	NO ACTION
+deduction_ibfk_1	Deduction	NO ACTION	NO ACTION
+department_ibfk_1	Department	NO ACTION	NO ACTION
+department_ibfk_2	Department	NO ACTION	NO ACTION
+employeeaudit_ibfk_1	EmployeeAudit	CASCADE	NO ACTION
+employeeaudit_ibfk_2	EmployeeAudit	CASCADE	NO ACTION
+employee_ibfk_1	Employee	NO ACTION	NO ACTION
+employee_ibfk_2	Employee	NO ACTION	NO ACTION
+fk_attendance_marked_by	Attendance	NO ACTION	NO ACTION
+fk_corr_decided_by	AttendanceCorrectionRequest	SET NULL	NO ACTION
+fk_corr_employee	AttendanceCorrectionRequest	CASCADE	NO ACTION
+fk_salarystructure_created_by	SalaryStructure	SET NULL	NO ACTION
+leavebalance_ibfk_1	LeaveBalance	NO ACTION	NO ACTION
+leave_request_ibfk_1	Leave_Request	NO ACTION	NO ACTION
+leave_request_ibfk_2	Leave_Request	NO ACTION	NO ACTION
+payroll_ibfk_1	Payroll	NO ACTION	NO ACTION
+payroll_ibfk_2	Payroll	NO ACTION	NO ACTION
+salarystructure_ibfk_1	SalaryStructure	NO ACTION	NO ACTION
+team_ibfk_1	Team	NO ACTION	NO ACTION
+team_ibfk_2	Team	NO ACTION	NO ACTION
+user_ibfk_1	User	NO ACTION	NO ACTION

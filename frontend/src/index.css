@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --color-page: #FBF5E6;
+  --color-card: #FFFDF8;
+  --color-card-border: #E8DCC4;
+  --color-text-main: #1F2933;
+  --color-text-muted: #5B6470;
+  --color-brand: #B4531C;
+  --color-primary-btn: #B4531C;
+  --color-input-bg: #FFFDF8;
+  --color-ghost-border: #E8DCC4;
+
+  /* Status Tokens */
+  --color-status-present-bg: #DDF0DF;
+  --color-status-present-border: #2E7D32;
+  --color-status-absent-bg: #FBE0DD;
+  --color-status-absent-border: #C62828;
+  --color-status-halfday-bg: #FFF1C2;
+  --color-status-halfday-border: #B7791F;
+  --color-status-leave-bg: #FDE8D7;
+  --color-status-leave-border: #B4531C;
+
+  /* Leader & Employee Shared Tokens */
+  --color-leader-bg: #FBF5E6;
+  --color-leader-card: #FFFDF8;
+  --color-leader-card-border: #E8DCC4;
+  --color-leader-text: #1F2933;
+  --color-leader-secondary: #5B6470;
+  --color-leader-sidebar: #2F3A45;
+  --color-leader-terracotta: #B4531C;
+  --color-leader-peach: #F0C7A5;
+}
+
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-bg-page: #FBF5E6;
+  --color-bg-card: #FFFDF8;
+  --color-border-card: #E8DCC4;
+  --color-text-primary: #1F2933;
+  --color-text-secondary: #5B6470;
+  --color-sidebar: #2F3A45;
+  --color-terracotta: #B4531C;
+  --color-peach: #F0C7A5;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FBF5E6;
+  color: #1F2933;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shared Select component styling */
+.app-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #FFFDF8;
+  border: 1px solid #E8DCC4;
+  color: #1F2933;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 12px;
+  height: 44px;
+  min-height: 44px;
+  padding-left: 16px;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231F2933' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  line-height: normal;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-select:focus {
+  outline: none;
+  border-color: #B4531C;
+  box-shadow: 0 0 0 2px rgba(180, 83, 28, 0.2);
+}
+
+.app-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Keyframe animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulseOpacity {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 350ms var(--ease-smooth) forwards;
+}
+
+.animate-grow-up {
+  transform-origin: bottom;
+  animation: growUp 600ms var(--ease-smooth) forwards;
+}
+
+.animate-skeleton {
+  animation: pulseOpacity 1.5s ease-in-out infinite;
+}
+
+/* Expand / Collapse via grid-template-rows */
+.grid-slide-down {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 350ms var(--ease-smooth);
+}
+
+.grid-slide-up {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms var(--ease-smooth);
+}
+
+.grid-slide-down > div,
+.grid-slide-up > div {
+  overflow: hidden;
+}
+
+/* View transitions */
+::view-transition-group(root) {
+  animation-duration: 480ms;
+}
+
+::view-transition-old(root) {
+  animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both fadeOutSmooth;
+}
+
+::view-transition-new(root) {
+  animation: 480ms cubic-bezier(0.16, 1, 0.3, 1) both fadeInSmooth;
+}
+
+@keyframes fadeOutSmooth {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}
+
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageGlideIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes pageGlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
