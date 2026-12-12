@@ -104,3 +104,6 @@ Passwords are shared privately by the maintainer.
 cd frontend
 npm test
 ```
+
+## Author
+Designed and built end to end by **[Samarth Nakate](https://github.com/samarthnakate13-commits)** (DBMS course project, VIT Pune).
